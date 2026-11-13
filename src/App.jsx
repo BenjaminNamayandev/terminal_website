@@ -10,6 +10,7 @@ import HeroSection from './features/portfolio/HeroSection'
 import ProjectsSection from './features/portfolio/ProjectsSection'
 import AsciiBackground from './features/background/AsciiBackground'
 import ColorOfTheDay from './shared/components/ColorOfTheDay'
+import ThemeToggle from './shared/components/ThemeToggle'
 import { experiences, projects, socialLinks } from './content/portfolio'
 
 function SocialsMenu() {
@@ -70,6 +71,7 @@ function TopNav() {
       <div className="topnav-links">
         <Link className="topnav-link" to="/interests">interests</Link>
         <SocialsMenu />
+        <ThemeToggle />
       </div>
     </nav>
   )

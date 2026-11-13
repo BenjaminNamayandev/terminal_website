@@ -1,6 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
-:root {
+/* Dark is the default palette. The easter-egg terminal stays dark in both
+   themes (its ANSI colours are tuned for it), so it carries these tokens too. */
+:root,
+.term {
   --bg: #2b2a27;
   --text: #ece6d8;
   --text-soft: #b9b2a3;
@@ -8,9 +11,33 @@
   --muted-soft: #6f6a5e;
   --line: rgba(236, 230, 216, 0.15);
   --line-soft: rgba(236, 230, 216, 0.08);
-  --accent: #e34d76;
-  --accent-hover: #ee6e90;
 
+  /* --daily-accent* are set at runtime by shared/dailyAccent.js.
+     --accent / --accent-hover colour text and UI; --accent-fill is the vivid
+     colour of the day itself, for tints, highlights and the swatch. */
+  --accent: var(--daily-accent, #e34d76);
+  --accent-hover: var(--daily-accent-hover, #ee6e90);
+  --accent-fill: var(--daily-accent, #e34d76);
+
+  color-scheme: dark;
+}
+
+/* Light: warm bright paper. Same accent hue, deepened so it reads as text. */
+:root[data-theme='light'] {
+  --bg: #fbf8f1;
+  --text: #26241f;
+  --text-soft: #55504a;
+  --muted: #77705f;
+  --muted-soft: #aaa393;
+  --line: rgba(38, 36, 31, 0.16);
+  --line-soft: rgba(38, 36, 31, 0.085);
+  --accent: var(--daily-accent-deep, #df0e48);
+  --accent-hover: var(--daily-accent-deep-hover, #b30b3a);
+
+  color-scheme: light;
+}
+
+:root {
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Menlo', monospace;
 
@@ -99,6 +126,7 @@ a {
 .topnav-links {
   justify-self: end;
   display: flex;
+  align-items: center;
   flex-wrap: nowrap;
   justify-content: flex-end;
   gap: 18px;
@@ -117,8 +145,8 @@ a {
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent);
+  background: var(--accent-fill);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent-fill) 55%, transparent);
 }
 
 .cod-text {
@@ -153,12 +181,23 @@ a {
   position: relative;
 }
 
-.topnav-menu-toggle {
+.topnav-menu-toggle,
+.theme-toggle {
   padding: 0;
   border: 0;
   background: none;
   font: inherit;
   cursor: pointer;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+}
+
+.theme-toggle svg {
+  width: 14px;
+  height: 14px;
 }
 
 .topnav-menu.is-open .topnav-menu-toggle {
@@ -219,7 +258,7 @@ a {
 
 .hero-name-highlight,
 .baja-name-highlight {
-  background: color-mix(in srgb, var(--accent) 32%, var(--bg));
+  background: color-mix(in srgb, var(--accent-fill) 32%, var(--bg));
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   padding: 0 0.08em;
@@ -275,7 +314,7 @@ a {
   color: var(--text);
   white-space: nowrap;
   padding: 4px 9px;
-  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  background: color-mix(in srgb, var(--accent-fill) 28%, transparent);
 }
 
 .section-rule {
@@ -530,7 +569,7 @@ a.contact-value:hover {
   font-size: 0.78rem;
   letter-spacing: 0.04em;
   color: var(--text);
-  background: linear-gradient(transparent 52%, color-mix(in srgb, var(--accent) 34%, transparent) 52%);
+  background: linear-gradient(transparent 52%, color-mix(in srgb, var(--accent-fill) 34%, transparent) 52%);
 }
 
 .baja-name {
@@ -839,8 +878,13 @@ a.contact-value:hover {
   border: 1px solid var(--line);
   border-radius: 10px;
   overflow: hidden;
+  color: var(--text);
   background: var(--term-bg);
   box-shadow: 0 24px 60px -34px rgba(0, 0, 0, 0.85);
+}
+
+:root[data-theme='light'] .term {
+  box-shadow: 0 24px 50px -30px rgba(38, 36, 31, 0.5);
 }
 
 .term-screen {

@@ -7,6 +7,15 @@
       name="description"
     />
     <title>bnamayan.dev</title>
+    <script>
+      // Apply a saved light theme before first paint (dark is the default).
+      // Storage key matches src/shared/theme.js.
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'
+      } catch {
+        // Storage blocked: stay on the default dark theme.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

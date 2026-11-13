@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 
 import { prepareWithSegments, layoutWithLines } from '@chenglou/pretext'
 
+import { useTheme } from '../../shared/theme.js'
+
 // Calm base field -> slightly denser glyphs the more the surface is disturbed.
 // Kept light (no heavy #/0/@) so the field never shouts.
 const RAMP = ['·', ':', '+', '*']
@@ -41,6 +43,9 @@ function smoothstep(edge) {
 
 function AsciiBackground() {
   const canvasRef = useRef(null)
+  // Colours are read from CSS tokens once per setup, so a theme switch
+  // re-runs the effect to rebuild the field in the new palette.
+  const theme = useTheme()
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -331,7 +336,7 @@ function AsciiBackground() {
       window.removeEventListener('pointercancel', handleLeave)
       window.removeEventListener('resize', handleResize)
     }
-  }, [])
+  }, [theme])
 
   return <canvas ref={canvasRef} className="ascii-background" aria-hidden="true" />
 }
