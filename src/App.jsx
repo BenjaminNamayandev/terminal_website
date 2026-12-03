@@ -67,7 +67,7 @@ function SocialsMenu() {
 function TopNav() {
   return (
     <nav className="topnav" aria-label="Primary">
-      <Link className="topnav-mark" to="/">benjamin namayandeh</Link>
+      <Link className="topnav-mark" to="/">ben namayandeh</Link>
       <div className="topnav-links">
         <Link className="topnav-link" to="/interests">interests</Link>
         <SocialsMenu />
